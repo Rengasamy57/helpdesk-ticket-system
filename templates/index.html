@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Helpdesk Tickets</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Helpdesk Tickets</h1>
+    <a href="/new">+ New Ticket</a>
+
+    <form method="get" action="/">
+        <input type="text" name="q" placeholder="Search by title" value="{{ q }}">
+        <select name="status">
+            <option value="">All status</option>
+            <option value="Open" {% if f == 'Open' %}selected{% endif %}>Open</option>
+            <option value="In Progress" {% if f == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Closed" {% if f == 'Closed' %}selected{% endif %}>Closed</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    {% for t in tickets %}
+    <div class="ticket">
+        <h3>#{{ t.id }} - {{ t.title }}</h3>
+        <p>{{ t.description }}</p>
+        <p>Priority: {{ t.priority }} | Status: {{ t.status }} | {{ t.created }}</p>
+        <p>
+            <a href="/status/{{ t.id }}/Open">Open</a> |
+            <a href="/status/{{ t.id }}/In Progress">In Progress</a> |
+            <a href="/status/{{ t.id }}/Closed">Closed</a>
+        </p>
+    </div>
+    {% else %}
+    <p>No tickets found.</p>
+    {% endfor %}
+</body>
+</html>
