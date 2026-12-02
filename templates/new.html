@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Ticket</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>New Ticket</h1>
+    <a href="/">Back to list</a>
+    <form method="post" action="/new">
+        <label>Title</label><br>
+        <input type="text" name="title" required><br><br>
+
+        <label>Description</label><br>
+        <textarea name="description" rows="4" required></textarea><br><br>
+
+        <label>Priority</label><br>
+        <select name="priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select><br><br>
+
+        <button type="submit">Create Ticket</button>
+    </form>
+</body>
+</html>
